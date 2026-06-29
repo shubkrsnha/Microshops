@@ -1,0 +1,125 @@
+services:
+  account-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: account_db
+      POSTGRES_USER: account_user
+      POSTGRES_PASSWORD: account_pass
+    volumes:
+      - account-data:/var/lib/postgresql/data
+
+  catalog-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: catalog_db
+      POSTGRES_USER: catalog_user
+      POSTGRES_PASSWORD: catalog_pass
+    volumes:
+      - catalog-data:/var/lib/postgresql/data
+
+  cart-order-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cart_order_db
+      POSTGRES_USER: cart_order_user
+      POSTGRES_PASSWORD: cart_order_pass
+    volumes:
+      - cart-order-data:/var/lib/postgresql/data
+
+  payment-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: payment_db
+      POSTGRES_USER: payment_user
+      POSTGRES_PASSWORD: payment_pass
+    volumes:
+      - payment-data:/var/lib/postgresql/data
+
+  delivery-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: delivery_db
+      POSTGRES_USER: delivery_user
+      POSTGRES_PASSWORD: delivery_pass
+    volumes:
+      - delivery-data:/var/lib/postgresql/data
+
+  account:
+    build: ./services/account
+    environment:
+      DATABASE_URL: postgresql+psycopg://account_user:account_pass@account-db:5432/account_db
+      JWT_SECRET: change-me-in-production
+    ports:
+      - "8001:8000"
+    depends_on:
+      - account-db
+
+  catalog:
+    build: ./services/catalog
+    environment:
+      DATABASE_URL: postgresql+psycopg://catalog_user:catalog_pass@catalog-db:5432/catalog_db
+    ports:
+      - "8002:8000"
+    depends_on:
+      - catalog-db
+
+  cart-order:
+    build: ./services/cart_order
+    environment:
+      DATABASE_URL: postgresql+psycopg://cart_order_user:cart_order_pass@cart-order-db:5432/cart_order_db
+      JWT_SECRET: change-me-in-production
+      INTERNAL_API_KEY: local-internal-key
+    ports:
+      - "8003:8000"
+    depends_on:
+      - cart-order-db
+
+  payment:
+    build: ./services/payment
+    environment:
+      DATABASE_URL: postgresql+psycopg://payment_user:payment_pass@payment-db:5432/payment_db
+      JWT_SECRET: change-me-in-production
+      INTERNAL_API_KEY: local-internal-key
+      CART_ORDER_SERVICE_URL: http://cart-order:8000
+      DELIVERY_SERVICE_URL: http://delivery:8000
+    ports:
+      - "8004:8000"
+    depends_on:
+      - payment-db
+      - cart-order
+      - delivery
+
+  delivery:
+    build: ./services/delivery
+    environment:
+      DATABASE_URL: postgresql+psycopg://delivery_user:delivery_pass@delivery-db:5432/delivery_db
+      JWT_SECRET: change-me-in-production
+      INTERNAL_API_KEY: local-internal-key
+    ports:
+      - "8005:8000"
+    depends_on:
+      - delivery-db
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_ACCOUNT_API_URL: http://localhost:8001
+      VITE_CATALOG_API_URL: http://localhost:8002
+      VITE_CART_ORDER_API_URL: http://localhost:8003
+      VITE_PAYMENT_API_URL: http://localhost:8004
+      VITE_DELIVERY_API_URL: http://localhost:8005
+    ports:
+      - "5173:5173"
+    depends_on:
+      - account
+      - catalog
+      - cart-order
+      - payment
+      - delivery
+
+volumes:
+  account-data:
+  catalog-data:
+  cart-order-data:
+  payment-data:
+  delivery-data:

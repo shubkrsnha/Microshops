@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-order-db
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart-order-db
+  template:
+    metadata:
+      labels:
+        app: cart-order-db
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        env:
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: CART_DB_NAME
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: CART_DB_USER
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: CART_DB_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cart-order-db
+  namespace: ecommerce
+spec:
+  selector:
+    app: cart-order-db
+  ports:
+  - port: 5432

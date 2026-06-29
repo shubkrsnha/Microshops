@@ -1,0 +1,481 @@
+:root {
+  color: #172026;
+  background: #f5f7f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+main {
+  min-height: 100vh;
+}
+
+.topbar {
+  align-items: center;
+  background: #14342b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px clamp(18px, 5vw, 64px);
+}
+
+.topbar h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  margin: 0 0 8px;
+}
+
+.topbar p {
+  color: #d8e6df;
+  margin: 0;
+}
+
+.userbar {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.notice {
+  background: #fff2c2;
+  border-left: 5px solid #d99a22;
+  margin: 18px clamp(18px, 5vw, 64px) 0;
+  padding: 12px 16px;
+}
+
+.pageNav {
+  background: white;
+  border-bottom: 1px solid #dde4df;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px clamp(18px, 5vw, 64px);
+}
+
+.pageNav button {
+  background: transparent;
+  border-radius: 6px;
+  color: #26352f;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.pageNav button.active {
+  background: #14342b;
+  color: white;
+}
+
+.authPanel,
+.pageBand {
+  margin: 24px auto;
+  max-width: 1180px;
+  padding: 0 18px;
+}
+
+.authPanel {
+  max-width: 520px;
+}
+
+.narrowPage {
+  max-width: 860px;
+}
+
+.accountPage {
+  max-width: 640px;
+}
+
+.authPanel form {
+  display: grid;
+  gap: 12px;
+}
+
+.authPanel input {
+  border: 1px solid #ccd5cf;
+  border-radius: 6px;
+  padding: 13px 14px;
+  width: 100%;
+}
+
+input {
+  border: 1px solid #ccd5cf;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.authTabs,
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.authTabs button,
+.categoryTabs button {
+  background: #e6ece5;
+  border-radius: 999px;
+  color: #26352f;
+  padding: 9px 14px;
+}
+
+.authTabs button.active,
+.categoryTabs button.active {
+  background: #14342b;
+  color: white;
+}
+
+.sectionHead {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sectionHead h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.productLayout {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr 360px;
+}
+
+.productGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.productCard,
+.detailPanel,
+.cartPanel,
+.inventoryPanel,
+.ordersPanel,
+.orderCard,
+.accountCard {
+  background: white;
+  border: 1px solid #dde4df;
+  border-radius: 8px;
+}
+
+.productCard {
+  overflow: hidden;
+}
+
+.productCard.selected {
+  border-color: #2b765d;
+  box-shadow: 0 0 0 2px rgba(43, 118, 93, 0.2);
+}
+
+.productCard img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.productCard div,
+.detailPanel,
+.cartPanel,
+.inventoryPanel,
+.ordersPanel,
+.orderCard,
+.accountCard {
+  padding: 16px;
+}
+
+.productCard span,
+.detailPanel span,
+.lineItem span,
+.orderTop span {
+  color: #637168;
+  font-size: 0.9rem;
+}
+
+.productCard h3,
+.detailPanel h2 {
+  margin: 8px 0;
+}
+
+.detailPanel {
+  position: sticky;
+  top: 18px;
+}
+
+.detailPanel img {
+  aspect-ratio: 5 / 4;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 14px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.priceRow,
+.orderTop,
+.deliveryBox {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.primary {
+  align-items: center;
+  background: #2b765d;
+  border-radius: 6px;
+  color: white;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+}
+
+.full {
+  width: 100%;
+}
+
+.iconButton {
+  align-items: center;
+  background: #e6ece5;
+  border-radius: 6px;
+  color: #172026;
+  display: inline-flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.iconButton.danger {
+  background: #f8d8d5;
+  color: #9f2e26;
+}
+
+.lineItem {
+  align-items: center;
+  border-top: 1px solid #edf1ee;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 62px 1fr auto;
+  padding: 12px 0;
+}
+
+.inventorySummary {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 18px;
+}
+
+.inventorySummary div {
+  background: white;
+  border: 1px solid #dde4df;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+}
+
+.inventorySummary span,
+.inventoryRow span {
+  color: #637168;
+  font-size: 0.9rem;
+}
+
+.inventorySummary strong {
+  font-size: 1.35rem;
+}
+
+.inventoryRow {
+  align-items: center;
+  border-top: 1px solid #edf1ee;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 62px 1fr 110px 110px;
+  padding: 12px 0;
+}
+
+.inventoryRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.inventoryRow:last-child {
+  padding-bottom: 0;
+}
+
+.inventoryRow img {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+  width: 62px;
+}
+
+.inventoryRow div {
+  display: grid;
+  gap: 4px;
+}
+
+.inventoryRow input {
+  width: 100%;
+}
+
+.stockBadge {
+  background: #dff4ea;
+  border-radius: 999px;
+  color: #1d634c;
+  justify-self: start;
+  padding: 6px 10px;
+}
+
+.stockBadge.low {
+  background: #fff2c2;
+  color: #8a5c00;
+}
+
+.lineItem img {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+  width: 62px;
+}
+
+.quantityControls {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.orderCard + .orderCard {
+  margin-top: 12px;
+}
+
+.orderTop {
+  margin-top: 0;
+}
+
+.orderTop div {
+  display: grid;
+  gap: 4px;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 6px 10px;
+  text-transform: capitalize;
+}
+
+.status.payment_pending {
+  background: #fff2c2;
+  color: #8a5c00;
+}
+
+.status.paid {
+  background: #dff4ea;
+  color: #1d634c;
+}
+
+.deliveryBox {
+  background: #eef5f2;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.deliveryBox button {
+  background: transparent;
+  color: #1d634c;
+  padding: 0;
+}
+
+.empty {
+  color: #637168;
+  margin: 0;
+}
+
+.accountCard {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.accountCard h2,
+.accountCard p {
+  margin: 0;
+}
+
+.accountCard p {
+  color: #637168;
+}
+
+@media (max-width: 860px) {
+  .topbar,
+  .sectionHead,
+  .priceRow,
+  .orderTop,
+  .deliveryBox {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .productLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .inventorySummary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inventoryRow {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .inventoryRow .stockBadge,
+  .inventoryRow input {
+    grid-column: 2;
+  }
+
+  .detailPanel {
+    position: static;
+  }
+
+  .lineItem {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .quantityControls {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 520px) {
+  .inventorySummary {
+    grid-template-columns: 1fr;
+  }
+}

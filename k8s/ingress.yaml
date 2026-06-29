@@ -1,0 +1,60 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ecommerce-ingress
+  namespace: ecommerce
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: ecommerce.local
+    http:
+      paths:
+      - path: /api/account(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: account
+            port:
+              number: 8000
+
+      - path: /api/catalog(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: catalog
+            port:
+              number: 8000
+
+      - path: /api/cart(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: cart-order
+            port:
+              number: 8000
+
+      - path: /api/payment(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: payment
+            port:
+              number: 8000
+
+      - path: /api/delivery(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: delivery
+            port:
+              number: 8000
+
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 5173

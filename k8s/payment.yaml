@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment
+  template:
+    metadata:
+      labels:
+        app: payment
+    spec:
+      containers:
+      - name: payment
+        image: ecommerceprojects-payment:v2
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: PAYMENT_DB_URL
+
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: JWT_SECRET
+
+        - name: INTERNAL_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secret
+              key: INTERNAL_API_KEY
+
+        - name: CART_ORDER_SERVICE_URL
+          value: http://cart-order:8000
+
+        - name: DELIVERY_SERVICE_URL
+          value: http://delivery:8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  namespace: ecommerce
+  labels:
+    app: payment
+spec:
+  selector:
+    app: payment
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
